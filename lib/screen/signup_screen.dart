@@ -18,6 +18,8 @@ class _SignupScreenState extends State<SignupScreen> {
   FocusNode bio_F = FocusNode();
     final username = TextEditingController();
   FocusNode username_F = FocusNode();
+    final passwordConfirm = TextEditingController();
+  FocusNode passwordConfirm_F = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +44,9 @@ class _SignupScreenState extends State<SignupScreen> {
                           fit: BoxFit.contain,
                         ),
                         SizedBox(height: 80.h), // reduced spacing
-                        Textfield(email, Icons.email, 'Email', email_F),
+                        Textfield(email, Icons.email, 'Username', username_F),
                         SizedBox(height: 15.h),
-                        Textfield(password, Icons.lock, 'Password', password_F),
+                        Textfield(password, Icons.email, 'Email', email_F),
                         SizedBox(height: 15.h),
                         Textfield(password, Icons.lock, 'Password', password_F),
                         SizedBox(height: 15.h),
