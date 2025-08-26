@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:spaxey/screen/login_screen.dart';
+import 'package:spaxey/auth/auth_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: ScreenUtilInit(designSize: Size(375, 812), child: LoginScreen()),
+      home: ScreenUtilInit(designSize: Size(375, 812), child: AuthPage()),
     );
   }
 }

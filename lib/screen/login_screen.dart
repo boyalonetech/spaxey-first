@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final VoidCallback show;
+  const LoginScreen(this.show,{super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -20,29 +21,58 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            SizedBox(width: 96.w, height: 60.h), // reduced spacing
-            Center(
+            Expanded(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  // Reduced image size
-                  Image.asset(
-                    "images/spaxey.png",
-                    width: 230.w, // reduced width
-                    height: 230.h, // reduced height
-                    fit: BoxFit.contain,
+                  SizedBox(width: 96.w, height: 60.h), // reduced spacing
+                  Center(
+                    child: Column(
+                      children: [
+                        // Reduced image size
+                        Image.asset(
+                          "images/spaxey.png",
+                          width: 230.w, // reduced width
+                          height: 230.h, // reduced height
+                          fit: BoxFit.contain,
+                        ),
+                        SizedBox(height: 80.h), // reduced spacing
+                        Textfield(email, Icons.email, 'Email', email_F),
+                        SizedBox(height: 15.h),
+                        Textfield(password, Icons.lock, 'Password', password_F),
+                        SizedBox(height: 10.h),
+                        Forgot(),
+                        SizedBox(height: 10.h),
+                        Login(),
+                        SizedBox(height: 10.h),
+                        Have(widget.show),
+                      ],
+                    ),
                   ),
-                  SizedBox(height: 80.h), // reduced spacing
-                  Textfield(email, Icons.email, 'Email', email_F),
-                  SizedBox(height: 15.h),
-                  Textfield(password, Icons.lock, 'Password', password_F),
-                  SizedBox(height: 10.h),
-                  Forgot(),
-                  SizedBox(height: 10.h),
-                  Login(),
-                  SizedBox(height: 10.h),
-                  Have(),
+                ],
+              ),
+            ),
+
+            // 👇 Footer Section
+            Padding(
+              padding: EdgeInsets.only(bottom: 15.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Powered by ",
+                    style: TextStyle(
+                      fontSize: 10.sp,
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Image.asset(
+                    "images/bat-bg.png", // 👈 put your small logo here
+                    height: 40.h,
+                    width: 40.w,
+                  ),
                 ],
               ),
             ),
@@ -98,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-Widget Have() {
+Widget Have(VoidCallback show) {
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: 15.w),
     child: Row(
@@ -109,8 +139,18 @@ Widget Have() {
           style: TextStyle(fontSize: 13.sp, color: Colors.grey),
         ),
 
+        GestureDetector(
+          onTap: show,
+          child: Text(
+            "Signup",
+            style: TextStyle(
+              fontSize: 15.sp,
+              color: Colors.blue,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
         SizedBox(width: 5.w), // 👈 adds a little gap
-
         Text(
           "Signup",
           style: TextStyle(
@@ -152,9 +192,9 @@ Widget Login() {
 Widget Forgot() {
   // Forgot Password
   return Padding(
-    padding: EdgeInsets.symmetric(horizontal: 20.w),
+    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 5.h),
     child: Align(
-      alignment: Alignment.centerLeft, // 👈 moves it to the left
+      alignment: Alignment.centerLeft,
       child: Text(
         'Forgot Your Password?',
         style: TextStyle(
