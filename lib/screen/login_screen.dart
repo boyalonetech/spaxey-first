@@ -13,24 +13,36 @@ class _LoginScreenState extends State<LoginScreen> {
   FocusNode email_F = FocusNode();
   final password = TextEditingController();
   FocusNode password_F = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            SizedBox(width: 96.w, height: 100.h),
+            SizedBox(width: 96.w, height: 60.h), // reduced spacing
             Center(
               child: Column(
                 children: [
-                  Image.asset("images/spaxey.png"),
-                  SizedBox(height: 120.h),
+                  // Reduced image size
+                  Image.asset(
+                    "images/spaxey.png",
+                    width: 230.w, // reduced width
+                    height: 230.h, // reduced height
+                    fit: BoxFit.contain,
+                  ),
+                  SizedBox(height: 80.h), // reduced spacing
                   Textfield(email, Icons.email, 'Email', email_F),
                   SizedBox(height: 15.h),
                   Textfield(password, Icons.lock, 'Password', password_F),
                   SizedBox(height: 10.h),
-                  Text("Forgot Your Password?"),
+                  Forgot(),
+                  SizedBox(height: 10.h),
+                  Login(),
+                  SizedBox(height: 10.h),
+                  Have(),
                 ],
               ),
             ),
@@ -56,9 +68,8 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 10.w),
-
           child: TextField(
-            style: TextStyle(fontSize: 18.sp, color: Colors.black),
+            style: TextStyle(fontSize: 18.sp, color: Colors.grey),
             controller: controller,
             focusNode: focusNode,
             decoration: InputDecoration(
@@ -85,4 +96,73 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+}
+
+Widget Have() {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 15.w),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          "Don't have an account?",
+          style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+        ),
+
+        SizedBox(width: 5.w), // 👈 adds a little gap
+
+        Text(
+          "Signup",
+          style: TextStyle(
+            fontSize: 15.sp,
+            color: Colors.blue,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget Login() {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 10.w),
+    child: Container(
+      alignment: Alignment.center,
+      width: double.infinity,
+      height: 44.h,
+      decoration: BoxDecoration(
+        color: const Color.fromARGB(255, 3, 3, 3),
+        borderRadius: BorderRadius.circular(15.r),
+      ),
+      child: Center(
+        child: Text(
+          'Login',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget Forgot() {
+  // Forgot Password
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 20.w),
+    child: Align(
+      alignment: Alignment.centerLeft, // 👈 moves it to the left
+      child: Text(
+        'Forgot Your Password?',
+        style: TextStyle(
+          fontSize: 13.sp,
+          color: Colors.blue,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ),
+  );
 }
