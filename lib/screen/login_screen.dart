@@ -43,7 +43,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(5.r),
-                          borderSide: BorderSide(color: Colors.black),
+                          borderSide: BorderSide(
+                            color: Colors.grey,
+                            width: 2.w,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5.r),
+                          borderSide: BorderSide(
+                            color: Colors.blue,
+                            width: 2.w,
+                          ),
                         ),
                       ),
                     ),
