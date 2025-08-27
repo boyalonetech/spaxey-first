@@ -14,11 +14,11 @@ class _SignupScreenState extends State<SignupScreen> {
   FocusNode email_F = FocusNode();
   final password = TextEditingController();
   FocusNode password_F = FocusNode();
-    final bio = TextEditingController();
+  final bio = TextEditingController();
   FocusNode bio_F = FocusNode();
-    final username = TextEditingController();
+  final username = TextEditingController();
   FocusNode username_F = FocusNode();
-    final passwordConfirm = TextEditingController();
+  final passwordConfirm = TextEditingController();
   FocusNode passwordConfirm_F = FocusNode();
 
   @override
@@ -32,26 +32,44 @@ class _SignupScreenState extends State<SignupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  SizedBox(width: 96.w, height: 60.h), // reduced spacing
+                  SizedBox(width: 96.w, height: 30.h), // reduced spacing
                   Center(
                     child: Column(
                       children: [
                         // Reduced image size
-                        Image.asset(
-                          "images/spaxey.png",
-                          width: 230.w, // reduced width
-                          height: 230.h, // reduced height
-                          fit: BoxFit.contain,
-                        ),
-                        SizedBox(height: 80.h), // reduced spacing
-                        Textfield(email, Icons.email, 'Username', username_F),
-                        SizedBox(height: 15.h),
-                        Textfield(password, Icons.email, 'Email', email_F),
-                        SizedBox(height: 15.h),
-                        Textfield(password, Icons.lock, 'Password', password_F),
-                        SizedBox(height: 15.h),
-                        Textfield(password, Icons.lock, 'Password', password_F),
+                        Image.asset("images/spaxeytext.png"),
+
                         SizedBox(height: 10.h),
+
+                        Center(
+                          child: CircleAvatar(
+                            radius: 32.r,
+                            backgroundColor: Colors.grey.shade200,
+                            backgroundImage: AssetImage("images/profile.webp"),
+                          ),
+                        ),
+
+                        SizedBox(height: 80.h), // reduced spacing
+                        Textfield(
+                          username,
+                          Icons.person,
+                          'Username',
+                          username_F,
+                        ),
+                        SizedBox(height: 15.h),
+                        Textfield(email, Icons.email, 'Email', email_F),
+                        SizedBox(height: 15.h),
+                        Textfield(bio, Icons.abc, 'Bio', bio_F),
+                        SizedBox(height: 15.h),
+                        Textfield(password, Icons.lock, 'Password', password_F),
+                        SizedBox(height: 15.h),
+                        Textfield(
+                          passwordConfirm,
+                          Icons.lock,
+                          'Confirm Password',
+                          passwordConfirm_F,
+                        ),
+                        SizedBox(height: 20.h),
                         SizedBox(height: 10.h),
                         Login(),
                         SizedBox(height: 10.h),
@@ -64,27 +82,27 @@ class _SignupScreenState extends State<SignupScreen> {
             ),
 
             // 👇 Footer Section
-            Padding(
-              padding: EdgeInsets.only(bottom: 15.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Powered by ",
-                    style: TextStyle(
-                      fontSize: 10.sp,
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Image.asset(
-                    "images/bat-bg.png", // 👈 put your small logo here
-                    height: 40.h,
-                    width: 40.w,
-                  ),
-                ],
-              ),
-            ),
+            // Padding(
+            //   padding: EdgeInsets.only(bottom: 15.h),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.center,
+            //     children: [
+            //       Text(
+            //         "Powered by ",
+            //         style: TextStyle(
+            //           fontSize: 10.sp,
+            //           color: Colors.grey,
+            //           fontWeight: FontWeight.w500,
+            //         ),
+            //       ),
+            //       Image.asset(
+            //         "images/bat-bg.png", // 👈 put your small logo here
+            //         height: 40.h,
+            //         width: 40.w,
+            //       ),
+            //     ],
+            //   ),
+            // ),
           ],
         ),
       ),
@@ -144,28 +162,21 @@ Widget Have(VoidCallback show) {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          "Don't have an account?",
+          "Already Have an account?",
           style: TextStyle(fontSize: 13.sp, color: Colors.grey),
         ),
+
+        SizedBox(width: 5.w), // 👈 adds a little gap
 
         GestureDetector(
           onTap: show,
           child: Text(
-            "Signup",
+            "Login",
             style: TextStyle(
               fontSize: 15.sp,
               color: Colors.blue,
               fontWeight: FontWeight.bold,
             ),
-          ),
-        ),
-        SizedBox(width: 5.w), // 👈 adds a little gap
-        Text(
-          "Signup",
-          style: TextStyle(
-            fontSize: 15.sp,
-            color: Colors.blue,
-            fontWeight: FontWeight.bold,
           ),
         ),
       ],
@@ -181,15 +192,15 @@ Widget Login() {
       width: double.infinity,
       height: 44.h,
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 3, 3, 3),
+        color: const Color.fromARGB(255, 2, 115, 190),
         borderRadius: BorderRadius.circular(15.r),
       ),
       child: Center(
         child: Text(
-          'Login',
+          'Sign Up',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 18.sp,
+            fontSize: 19.sp,
             fontWeight: FontWeight.bold,
           ),
         ),

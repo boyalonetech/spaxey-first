@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoginScreen extends StatefulWidget {
   final VoidCallback show;
-  const LoginScreen(this.show,{super.key});
+  const LoginScreen(this.show, {super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -30,12 +30,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   Center(
                     child: Column(
                       children: [
-                        // Reduced image size
+                        // Logo
                         Image.asset(
-                          "images/spaxey.png",
-                          width: 230.w, // reduced width
-                          height: 230.h, // reduced height
-                          fit: BoxFit.contain,
+                          "images/spaxeytext.png",
+
                         ),
                         SizedBox(height: 80.h), // reduced spacing
                         Textfield(email, Icons.email, 'Email', email_F),
@@ -46,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(height: 10.h),
                         Login(),
                         SizedBox(height: 10.h),
-                        Have(widget.show),
+                        Have(widget.show), // ✅ only one Signup
                       ],
                     ),
                   ),
@@ -138,9 +136,9 @@ Widget Have(VoidCallback show) {
           "Don't have an account?",
           style: TextStyle(fontSize: 13.sp, color: Colors.grey),
         ),
-
+        SizedBox(width: 5.w),
         GestureDetector(
-          onTap: show,
+          onTap: show, // 👈 clickable
           child: Text(
             "Signup",
             style: TextStyle(
@@ -148,15 +146,6 @@ Widget Have(VoidCallback show) {
               color: Colors.blue,
               fontWeight: FontWeight.bold,
             ),
-          ),
-        ),
-        SizedBox(width: 5.w), // 👈 adds a little gap
-        Text(
-          "Signup",
-          style: TextStyle(
-            fontSize: 15.sp,
-            color: Colors.blue,
-            fontWeight: FontWeight.bold,
           ),
         ),
       ],

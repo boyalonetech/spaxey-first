@@ -87,3 +87,5 @@ flutter:
   assets:
     - images/spaxey.png
     - images/bat-bg.png
+    - images/profile.webp
+    - images/spaxeytext.png
